@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Night Warning</title>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+.notice-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999999;
+}
+
+.notice-box {
+  background: #fff;
+  color: #000;
+  width: 90%;
+  max-width: 500px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 25px rgba(255,0,0,0.7);
+}
+
+.notice-header {
+  background: #b30000;
+  color: #fff;
+  padding: 16px;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.notice-body {
+  padding: 30px;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.notice-body strong {
+  color: #b30000;
+}
+
+.notice-footer {
+  background: #f2f2f2;
+  padding: 15px;
+  text-align: center;
+}
+
+.notice-footer button {
+  background: #b30000;
+  color: #fff;
+  border: none;
+  padding: 12px 26px;
+  font-size: 15px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body oncontextmenu="return false">
+
+<div class="notice-overlay" id="notice">
+  <div class="notice-box">
+    <div class="notice-header">
+      ⚠ NIGHT TIME WARNING
+    </div>
+
+    <div class="notice-body">
+      <p>
+        <strong>Please sleep now and do not use your mobile phone.</strong>
+      </p>
+      <p>
+        This is your sleeping time because it is night.
+      </p>
+    </div>
+
+    <div class="notice-footer">
+      <button onclick="acknowledge()">I UNDERSTAND</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Disable most keyboard actions
+document.addEventListener("keydown", function(e) {
+  e.preventDefault();
+});
+
+// Acknowledge action
+function acknowledge() {
+  document.getElementById("notice").style.display = "none";
+  // OR redirect to a blank / sleep page:
+  // window.location.href = "about:blank";
+}
+</script>
+
+</body>
+</html>
